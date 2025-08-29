@@ -1,0 +1,39 @@
+<h2>Popular Picks:</h2>
+<owl-carousel-o [options]="customOptions" *ngIf="recommendedList?.length > 0" >
+  <ng-container *ngFor="let card of recommendedList">
+    <ng-template carouselSlide>
+      <div class="card" (click)="onClick(card.mal_id)">
+        <h4>{{ card.title }}</h4>
+        <!-- add image or info here -->
+         <img [src]="card.images.webp.large_image_url " class="carouselImage" alt="">
+      </div>
+    </ng-template>
+  </ng-container>
+</owl-carousel-o>
+<div class="container">
+<div class="filterarea">
+<h6>Filter </h6>
+<div class="dropdown">
+  <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    {{filterCriteria}}
+  </button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" (click)="filterHandler('bypopularity')">Popularity</a></li>
+    <li><a class="dropdown-item" (click)="filterHandler('airing')">Airing</a></li>
+    <li><a class="dropdown-item" (click)="filterHandler('upcoming')">Upcoming</a></li>
+    <li><a class="dropdown-item" (click)="filterHandler('favorite')">favorite</a></li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="flex-container container">
+    @for(i of topAnime;track i.mal_id){
+        <div (click)="onClick(i.mal_id)">
+            <img [src]="i.images.webp.large_image_url" >
+            <div class="overlay">
+                <div class="title">{{i.title_english}}</div>
+            </div>
+        </div>
+    }
+</div>
+

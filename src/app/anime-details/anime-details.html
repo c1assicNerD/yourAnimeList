@@ -1,0 +1,38 @@
+<div class="container">
+<div class="card">
+<div class="flex-container">
+    <img [src]="detail?.images.webp.large_image_url" >
+    <div class="details">
+        <div >
+            <div class="title">{{detail?.title }} </div>
+
+            <div class="studio"> {{ ' -'+detail?.studios[0].name}}</div>
+        </div>
+        <div class="rating">
+            <i class="bi bi-star-fill text-warning"></i>
+            <span> {{detail?.score/2| number:'1.2-2'}}</span>
+            <span style="color:gray;font-weight: 200;"> ({{detail?.scored_by}})</span>
+        </div>
+        <div>Synopsis:</div>
+        <div class="synopsis">{{detail?.synopsis}}</div>
+        <div class="status">
+            <div>Status:</div>
+            <div>{{detail?.status}}</div>
+        </div>
+        <div class="status">
+            <div>Episodes:</div>
+            <div>{{detail?.episodes}}</div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="card trailer" >
+        <div>
+    <youtube-player [videoId]="trailerId?trailerId:''"
+        width="640" height="480"
+    ></youtube-player>
+    </div>
+    </div>
+</div>
+</div>
+</div>
